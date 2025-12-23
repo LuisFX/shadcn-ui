@@ -11,7 +11,7 @@ const FIXTURES_DIR = path.join(__dirname, "../../fixtures")
 const SHADCN_CLI_PATH = path.join(__dirname, "../../../shadcn/dist/index.js")
 
 export function getRegistryUrl() {
-  return process.env.REGISTRY_URL || "http://localhost:4000/r"
+  return process.env.REGISTRY_URL || "http://localhost:44000/r"
 }
 
 export async function createFixtureTestDirectory(fixtureName: string) {

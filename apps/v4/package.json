@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm icons:dev & next dev --turbopack --port 4000",
+    "dev": "pnpm icons:dev & next dev --turbopack --port 44000",
     "build": "pnpm --filter=shadcn build && next build",
-    "start": "next start --port 4000",
-    "preview": "pnpm --filter=shadcn build && next build && next start --port 4000",
+    "start": "next start --port 44000",
+    "preview": "pnpm --filter=shadcn build && next build && next start --port 44000",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "typecheck": "tsc --noEmit",

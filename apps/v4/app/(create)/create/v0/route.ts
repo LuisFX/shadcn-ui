@@ -301,7 +301,7 @@ async function getRegistryItemFile(
   designSystemConfig: DesignSystemConfig
 ) {
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/r/styles/${designSystemConfig.base}-${designSystemConfig.style}/${name}.json`
+    `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:44000"}/r/styles/${designSystemConfig.base}-${designSystemConfig.style}/${name}.json`
   )
 
   if (!response.ok) {
