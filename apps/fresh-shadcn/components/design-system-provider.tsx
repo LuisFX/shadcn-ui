@@ -55,8 +55,21 @@ export function DesignSystemProvider({
       // The font is already loaded via Next.js font loader
       // Get the actual font family value from the font object
       const fontFamily = selectedFont.font.style.fontFamily
-      // Set --font-sans directly to the font family value
+      
+      // Set --font-sans to the selected font
       html.style.setProperty("--font-sans", fontFamily)
+      
+      // If it's a mono font, also set --font-mono to the same font
+      // If it's a sans font, set --font-mono to JetBrains Mono (default mono)
+      if (selectedFont.type === "mono") {
+        html.style.setProperty("--font-mono", fontFamily)
+      } else {
+        // Default to JetBrains Mono for mono font
+        const jetbrainsMono = FONTS.find((f) => f.value === "jetbrains-mono")
+        if (jetbrainsMono) {
+          html.style.setProperty("--font-mono", jetbrainsMono.font.style.fontFamily)
+        }
+      }
     }
 
     setIsReady(true)
