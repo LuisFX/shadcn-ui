@@ -55,7 +55,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       onClick={toggleTheme}
       className={cn(
-        "fixed top-4 right-20 z-50 flex items-center justify-center rounded-lg border border-border bg-background p-2 text-sm font-medium shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground",
+        "fixed top-4 right-[180px] z-50 flex items-center justify-center rounded-lg border border-border bg-background p-2 text-sm font-medium shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground",
         className
       )}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}

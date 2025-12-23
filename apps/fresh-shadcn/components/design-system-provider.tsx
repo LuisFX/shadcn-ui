@@ -31,6 +31,7 @@ export function DesignSystemProvider({
     }
 
     const body = document.body
+    const html = document.documentElement
 
     // Update style class in place (remove old, add new).
     body.classList.forEach((className) => {
@@ -48,11 +49,14 @@ export function DesignSystemProvider({
     })
     body.classList.add(`base-color-${baseColor}`)
 
-    // Update font.
+    // Update font by applying the font's CSS variable.
     const selectedFont = FONTS.find((f) => f.value === font)
     if (selectedFont) {
+      // The font is already loaded via Next.js font loader
+      // Get the actual font family value from the font object
       const fontFamily = selectedFont.font.style.fontFamily
-      document.documentElement.style.setProperty("--font-sans", fontFamily)
+      // Set --font-sans directly to the font family value
+      html.style.setProperty("--font-sans", fontFamily)
     }
 
     setIsReady(true)
